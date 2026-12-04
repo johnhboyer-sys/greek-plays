@@ -23,6 +23,12 @@ english:
       - find: " But as for the the full extent"
         replace: " But as for the full extent"
         note: "sweep 2026-09-24 n=110: sources/perseus/tlg0085.tlg002.perseus-eng2.xml:569"
+      - find: "fathers’ gods,and the tombs"
+        replace: "fathers’ gods, and the tombs"
+        note: "2026-12-04 glued-punctuation sweep: sources/perseus/tlg0085.tlg002.perseus-eng2.xml prints no space after the stop; the printed page has one (John, 2026-12-04: add a space where one is clearly missing)"
+      - find: "Ah, Zeus,I wish"
+        replace: "Ah, Zeus, I wish"
+        note: "2026-12-04 glued-punctuation sweep: sources/perseus/tlg0085.tlg002.perseus-eng2.xml prints no space after the stop; the printed page has one (John, 2026-12-04: add a space where one is clearly missing)"
     name: "H. W. Smyth (Loeb, 1922–26)"
     short: Smyth
     model: perseus-play

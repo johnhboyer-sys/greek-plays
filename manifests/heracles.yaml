@@ -23,6 +23,9 @@ english:
       - find: "Zeus defend his his own share i"
         replace: "Zeus defend his own share i"
         note: "sweep 2026-09-24 n=80: sources/perseus/tlg0006.tlg009.perseus-eng2.xml:205"
+      - find: "beneath the earth?It is,"
+        replace: "beneath the earth? It is,"
+        note: "2026-12-04 glued-punctuation sweep: sources/perseus/tlg0006.tlg009.perseus-eng2.xml prints no space after the stop; the printed page has one (John, 2026-12-04: add a space where one is clearly missing)"
     name: "E. P. Coleridge (London, 1891)"
     short: Coleridge
     model: perseus-play

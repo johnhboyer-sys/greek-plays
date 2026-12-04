@@ -19,6 +19,16 @@ work:
 english:
   primary:
     id: smyth
+    text_fixes:
+      - find: "permits no resistance.Yet I"
+        replace: "permits no resistance. Yet I"
+        note: "2026-12-04 glued-punctuation sweep: sources/perseus/tlg0085.tlg003.perseus-eng2.xml prints no space after the stop; the printed page has one (John, 2026-12-04: add a space where one is clearly missing)"
+      - find: "from flames,which were"
+        replace: "from flames, which were"
+        note: "2026-12-04 glued-punctuation sweep: sources/perseus/tlg0085.tlg003.perseus-eng2.xml prints no space after the stop; the printed page has one (John, 2026-12-04: add a space where one is clearly missing)"
+      - find: "proclaimed so noisily.Yet for"
+        replace: "proclaimed so noisily. Yet for"
+        note: "2026-12-04 glued-punctuation sweep: sources/perseus/tlg0085.tlg003.perseus-eng2.xml prints no space after the stop; the printed page has one (John, 2026-12-04: add a space where one is clearly missing)"
     name: "H. W. Smyth (Loeb, 1922–26)"
     short: Smyth
     model: perseus-play

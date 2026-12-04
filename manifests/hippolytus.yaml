@@ -23,6 +23,9 @@ english:
       - find: "drive1 thy petty"
         replace: "drive thy petty"
         note: "sweep 2026-09-24 n=34: sources/perseus/tlg0006.tlg005.perseus-eng2.xml:1031"
+      - find: "worn-out frame.Oh, oh!"
+        replace: "worn-out frame. Oh, oh!"
+        note: "2026-12-04 glued-punctuation sweep: sources/perseus/tlg0006.tlg005.perseus-eng2.xml prints no space after the stop; the printed page has one (John, 2026-12-04: add a space where one is clearly missing)"
     name: "E. P. Coleridge (London, 1891)"
     short: Coleridge
     model: perseus-play

@@ -189,6 +189,25 @@ def test_note_between_words_keeps_the_space():
     ]
 
 
+def test_unsplit_paragraph_break_keeps_the_sentences_apart():
+    """Jebb's Electra prints "in any way.<milestone unit="para"/>When I
+    went"; an unsplit speech ran "way.When" together (2026-12-04)."""
+    speech = etree.fromstring(
+        '<sp><speaker>A</speaker><l n="1">in any way.<milestone unit="para"/>'
+        'When I went.</l></sp>'
+    )
+    anomalies: list[dict] = []
+    slices = _iter_speech_slices(
+        speech,
+        split=False,
+        text_parser=_LineText({}, anomalies),
+        anomalies=anomalies,
+        sp_index=1,
+        printed="A",
+    )
+    assert [s.text() for s in slices] == ["in any way. When I went."]
+
+
 def test_comment_tail_survives_nested_in_child_element():
     """Same bug, one level deeper: the comment sits inside a child element
     of the <l>, not directly inside it."""

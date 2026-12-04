@@ -26,6 +26,12 @@ english:
       - find: "! Footprints>matching eac"
         replace: "! Footprints matching eac"
         note: "sweep 2026-09-24 n=130: sources/perseus/tlg0085.tlg006.perseus-eng2.xml:388"
+      - find: "let us stand apart,that I"
+        replace: "let us stand apart, that I"
+        note: "2026-12-04 glued-punctuation sweep: sources/perseus/tlg0085.tlg006.perseus-eng2.xml prints no space after the stop; the printed page has one (John, 2026-12-04: add a space where one is clearly missing)"
+      - find: "fully equipped,I will"
+        replace: "fully equipped, I will"
+        note: "2026-12-04 glued-punctuation sweep: sources/perseus/tlg0085.tlg006.perseus-eng2.xml prints no space after the stop; the printed page has one (John, 2026-12-04: add a space where one is clearly missing)"
     name: "H. W. Smyth (Loeb, 1922–26)"
     short: Smyth
     model: perseus-play

@@ -19,6 +19,10 @@ work:
 english:
   primary:
     id: coleridge
+    text_fixes:
+      - find: "Behold me,Trojans;"
+        replace: "Behold me, Trojans;"
+        note: "2026-12-04 glued-punctuation sweep: sources/perseus/tlg0006.tlg019.perseus-eng3.xml prints no space after the stop; the printed page has one (John, 2026-12-04: add a space where one is clearly missing)"
     name: "E. P. Coleridge (London, 1891)"
     short: Coleridge
     model: perseus-play

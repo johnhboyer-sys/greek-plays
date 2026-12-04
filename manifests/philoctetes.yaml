@@ -19,6 +19,16 @@ work:
 english:
   primary:
     id: jebb
+    text_fixes:
+      - find: "Hush,boy!"
+        replace: "Hush, boy!"
+        note: "2026-12-04 glued-punctuation sweep: sources/perseus/tlg0011.tlg006.perseus-eng2.xml prints no space after the stop; the printed page has one (John, 2026-12-04: add a space where one is clearly missing)"
+      - find: "the pain,the misery!"
+        replace: "the pain, the misery!"
+        note: "2026-12-04 glued-punctuation sweep: sources/perseus/tlg0011.tlg006.perseus-eng2.xml prints no space after the stop; the printed page has one (John, 2026-12-04: add a space where one is clearly missing)"
+      - find: "will help,then I am"
+        replace: "will help, then I am"
+        note: "2026-12-04 glued-punctuation sweep: sources/perseus/tlg0011.tlg006.perseus-eng2.xml prints no space after the stop; the printed page has one (John, 2026-12-04: add a space where one is clearly missing)"
     name: "R. C. Jebb (Cambridge, 1883–1900)"
     short: Jebb
     model: perseus-play

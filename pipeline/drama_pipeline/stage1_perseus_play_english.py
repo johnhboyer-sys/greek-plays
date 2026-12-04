@@ -861,6 +861,14 @@ def _iter_speech_slices(
             if node.tail:
                 handle_text(node.tail, current_n)
             return
+        if tag == "milestone" and node.get("unit") == "para":
+            # Unsplit, a paragraph break still parts two sentences: Jebb's
+            # Electra prints "in any way.<milestone unit="para"/>When I
+            # went", which ran "way.When" together.
+            after_note = True
+            if node.tail:
+                handle_text(node.tail, current_n)
+            return
         if tag == "l":
             raw_n = node.get("n")
             content = _line_plain_text(node)

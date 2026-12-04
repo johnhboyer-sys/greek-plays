@@ -19,6 +19,13 @@ work:
 english:
   primary:
     id: jebb
+    text_fixes:
+      - find: "lost your father,and is"
+        replace: "lost your father, and is"
+        note: "2026-12-04 glued-punctuation sweep: sources/perseus/tlg0011.tlg005.perseus-eng2.xml prints no space after the stop; the printed page has one (John, 2026-12-04: add a space where one is clearly missing)"
+      - find: "corpse is disclosed.Orestes and"
+        replace: "corpse is disclosed. Orestes and"
+        note: "2026-12-04 glued-punctuation sweep: sources/perseus/tlg0011.tlg005.perseus-eng2.xml:2452 prints no space after the stop in this stage direction (John, 2026-12-04: add a space where one is clearly missing)"
     name: "R. C. Jebb (Cambridge, 1883–1900)"
     short: Jebb
     model: perseus-play
