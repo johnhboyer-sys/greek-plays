@@ -152,6 +152,30 @@ def test_footnote_marker_sup_does_not_swallow_its_own_line_break():
     ]
 
 
+# A dropped footnote call keeps the space it held or stood for: Johnston's
+# Word pages put that space in a <sup> of its own ("pain.<sup>12</sup>
+# <sup> </sup>So", oedipus-coloneus.htm:1705) or leave the call itself in
+# its place ("lamps.<a>*</a>The women", lysistrata.htm:8230).
+def test_a_dropped_footnote_call_keeps_the_space_between_words():
+    out = convert(
+        _page(
+            "<p>CHORUS<br>"
+            "but merely pain.<a href='#n12'><b><sup>12</sup></b></a>"
+            "<b><sup><span> </span></sup></b><span>So you must go away,</span><br>"
+            "like men who light the lamps.<a href='#n52'><b>*</b></a>The women<br>"
+            "the sixth child<a href='#n53'>*</a>, and more.</p>"
+        ),
+        "PLAY",
+    )
+    assert _speeches(out.text) == [
+        (
+            "CHORUS",
+            "but merely pain. So you must go away, like men who light the "
+            "lamps. The women the sixth child, and more.",
+        )
+    ]
+
+
 def test_restored_dialogue_in_plain_brackets_stays_verse_not_a_direction():
     # Johnston brackets dialogue he has himself restored or supplied after a
     # manuscript gap, but -- unlike his stage directions -- prints it in the

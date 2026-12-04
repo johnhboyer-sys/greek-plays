@@ -53,6 +53,8 @@ _BLOCK = frozenset(
     {"p", "div", "blockquote", "li", "h1", "h2", "h3", "h4", "h5", "h6", "table", "tr", "td"}
 )
 _SKIP = frozenset({"script", "style", "head", "title", "sup"})
+# Text that opens a new word: a letter, digit or opening quote.
+_OPENS_WORD = re.compile(r"[\w‘“(]")
 _GREEK_NUMBER = re.compile(r"\[\s*\d{1,4}[a-z]?\s*\]")
 _END_NUMBER = re.compile(r"(?:^|\s)\d{1,4}[a-z]?$")
 _CUE = re.compile(
@@ -90,6 +92,24 @@ def read_page(path: Path) -> str:
         return data.decode("cp1252")
 
 
+def _keep_breaks(el, out: list, italic: bool) -> None:
+    """What a dropped footnote marker must leave behind: any ``<br>`` inside
+    it, and a space if it holds one.  Johnston's Word pages often put the
+    space after a note number inside a ``<sup>`` of its own
+    ("pain.<sup>12</sup><sup> </sup>So", oedipus-coloneus.htm:1705), so
+    dropping it welded "pain.So" (reader report follow-up, 2026-12-04)."""
+    breaks = [("br",) for _br in el.iter("br")]
+    if breaks:
+        out.extend(breaks)
+    elif any(ch.isspace() for ch in "".join(el.itertext())):
+        out.append(("text", " ", italic))
+    else:
+        # The call itself may stand where the page has a space
+        # ("lamps.*The women", lysistrata.htm:8230): `_lines` puts one back
+        # if the next text opens a word.
+        out.append(("note",))
+
+
 def _walk(el, out: list, italic: bool = False, upper: bool = False) -> None:
     """Flatten ``el`` into text / br / open / close tokens."""
     tag = el.tag.lower() if isinstance(el.tag, str) else ""
@@ -104,12 +124,12 @@ def _walk(el, out: list, italic: bool = False, upper: bool = False) -> None:
         # johnston/antigone.txt:1126). Keep any nested `<br>`, same as the
         # footnote-link special case just below; drop everything else.
         if tag:
-            out.extend(("br",) for _br in el.iter("br"))
+            _keep_breaks(el, out, italic)
         return
     if tag == "a" and "#" in (el.get("href") or ""):
         # A footnote call ("#n1", "birds.htm#note45"): its text goes, a line
         # break inside it stays.
-        out.extend(("br",) for _br in el.iter("br"))
+        _keep_breaks(el, out, italic)
         return
     if tag == "br":
         out.append(("br",))
@@ -146,12 +166,26 @@ def _lines(tokens: list) -> list[tuple[str, bool] | None]:
         current.clear()
         italic.clear()
 
+    after_note = False
     for token in tokens:
+        if token[0] == "note":
+            after_note = True
+            continue
         if token[0] == "text":
-            current.append(token[1])
+            text = token[1]
+            if (
+                after_note
+                and _OPENS_WORD.match(text)
+                and current
+                and not current[-1][-1:].isspace()
+            ):
+                text = " " + text
+            after_note = False
+            current.append(text)
             if token[1].strip():
                 italic.append(token[2])
         elif token[0] == "br":
+            after_note = False
             flush()
         else:
             flush()
