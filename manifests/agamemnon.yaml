@@ -78,6 +78,9 @@ english:
       - find: "Curelessabhorred, that"
         replace: "Cureless, abhorred, that"
         note: "sweep 2026-09-24 n=86: sources/archive-org/houseofatreusbei00aesc.txt:4089 (1904 ed. scan); cf. sources/wikisource/morshead/agamemnon.html"
+      - find: "smiteth sore.One said"
+        replace: "smiteth sore. One said"
+        note: "2026-12-04 joined-words sweep: archive.org houseofatreusbei00aesc (1904 ed.) PDF p. 62 prints \"sore. One\""
     name: "E. D. A. Morshead (1881–1908)"
     short: Morshead
     model: turn-text

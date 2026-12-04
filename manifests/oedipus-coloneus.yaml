@@ -38,6 +38,10 @@ english:
       - { greek: "1726", by: "1728" }  # Jebb's lyric numbering runs one ahead of Dain-Mazon through 1726-1750; his 1726-1727 ("Of whom? Wretched me! Of our father.") sit in 1:1728 (Lane C round 3, 2026-09-18)
   secondary:
     id: storr
+    text_fixes:
+      - find: "What is it,son of Aegeus"
+        replace: "What is it, son of Aegeus"
+        note: "2026-12-04 joined-words sweep: archive.org sophocleswitheng01soph PDF p. 277 prints \"it, son\""
     name: "F. Storr (Loeb, 1912)"
     short: Storr
     model: turn-text

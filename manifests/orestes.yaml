@@ -72,6 +72,12 @@ english:
       - find: "their path—\n* By exile justify, not blood for blood.\""
         replace: "their path—\nBy exile justify, not blood for blood.\""
         note: "way-cleanup r3 2026-09-25 (1:512): genie build/genie/euripideswitheng02euri.txt:7353 shows this whole maxim already inside a quote pair Way's own OCR opened on the line above; the asterisk marks only where the page's italic type begins, no extra character"
+      - find: "on his track swiftWith eyes wild-rolling in terror unsleeping— sweeping,"
+        replace: "on his track swift-sweeping,\nWith eyes wild-rolling in terror unsleeping—"
+        note: "2026-12-04 joined-words sweep: archive.org euripideswitheng02euri PDF p. 221 prints \"on his track swift-\" with the turnover \"[sweeping,\" set a line above, then \"With eyes wild-rolling\" on its own line"
+      - find: "Aye shall she be [darid pair,\nWith drink-offerings honoured by men, with the TynScions of Zeus,"
+        replace: "Aye shall she be\nWith drink-offerings honoured by men, with the Tyndarid pair,\nScions of Zeus,"
+        note: "2026-12-04 joined-words sweep: archive.org euripideswitheng02euri PDF p. 297 prints \"with the Tyn-\" with the turnover \"[darid pair,\" set a line above, then \"Scions of Zeus\" on the next line"
     name: "A. S. Way (Loeb, 1912)"
     short: Way
     model: turn-text

@@ -71,6 +71,22 @@ english:
     source: bench/arrowsmith/clouds.txt
     play: "THE CLOUDS"
     footnotes: false
+    text_fixes:
+      - find: "customary position,the doors of the Thinkery are thrown open andSokrates appears."
+        replace: "customary position, the doors of the Thinkery are thrown open and Sokrates appears."
+        note: "2026-12-04 joined-words sweep: sources/fulcrum/clouds.txt:2002-2006 prints the direction on three lines, \"position,\" / \"the doors ... open and\" / \"Sokrates appears.\"; the bench joined them with no space"
+      - find: "bent completelydouble."
+        replace: "bent completely double."
+        note: "2026-12-04 joined-words sweep: sources/fulcrum/clouds.txt:599-600 prints \"completely\" / \"double.\" on two lines; the bench joined them with no space"
+      - find: "peers into thedarkness."
+        replace: "peers into the darkness."
+        note: "2026-12-04 joined-words sweep: sources/fulcrum/clouds.txt:2017-2018 prints \"the\" / \"darkness.\" on two lines; the bench joined them with no space"
+      - find: "tugging at hismattress."
+        replace: "tugging at his mattress."
+        note: "2026-12-04 joined-words sweep: sources/fulcrum/clouds.txt:2028 breaks the line after \"his\"; the bench joined it to \"mattress.\" with no space"
+      - find: "and savagelysmashes the potbellied model of the Universe in frontof the Thinkery. He then rushes to his own houseand falls"
+        replace: "and savagely smashes the potbellied model of the Universe in front of the Thinkery. He then rushes to his own house and falls"
+        note: "2026-12-04 joined-words sweep: sources/fulcrum/clouds.txt:5160-5163 breaks the lines after \"savagely\", \"front\" and \"house\"; the bench joined them with no space"
     # Anchors the run of turn-shift drift the auto-aligner otherwise carries
     # through Strepsiades' opening monologue (John's spot check, 2026-09-11).
     #

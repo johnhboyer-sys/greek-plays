@@ -36,6 +36,13 @@ english:
       - { greek: "1044", by: "1004" }
   secondary:
     id: storr
+    text_fixes:
+      - find: "Chiefest,of seers"
+        replace: "Chiefest of seers"
+        note: "2026-12-04 joined-words sweep: archive.org in.ernet.dli.2015.183451 PDF p. 476 prints \"Chiefest of\" with an ink speck between the words, not a comma"
+      - find: "Convey,me home"
+        replace: "Convey me home"
+        note: "2026-12-04 joined-words sweep: archive.org in.ernet.dli.2015.183451 PDF p. 478 prints \"Convey me\" with an ink speck between the words, not a comma"
     name: "F. Storr (Loeb, 1913)"
     short: Storr
     model: turn-text

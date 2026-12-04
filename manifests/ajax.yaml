@@ -41,6 +41,13 @@ english:
       "231": "233"
   secondary:
     id: storr
+    text_fixes:
+      - find: "But seek it,ever with"
+        replace: "But seek it ever with"
+        note: "2026-12-04 joined-words sweep: archive.org in.ernet.dli.2015.183451 PDF p. 71 prints \"it ever\" with an ink speck below the line, not a comma"
+      - find: "Yes, for.I too"
+        replace: "Yes, for I too"
+        note: "2026-12-04 joined-words sweep: archive.org in.ernet.dli.2015.183451 PDF p. 117 prints \"for I\" with an ink speck between the words, not a stop"
     name: "F. Storr (Loeb, 1913)"
     short: Storr
     model: turn-text

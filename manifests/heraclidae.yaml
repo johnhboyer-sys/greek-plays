@@ -56,6 +56,15 @@ english:
       - find: "Over our. marches on-sweepeth ;"
         replace: "Over our marches on-sweepeth ;"
         note: "way-cleanup r2 2026-09-25 (S11 confirmed, ex-mechanical-rule): build/genie/euripidesway03euriuoft.txt:8949 prints \"Over our marches\" with no stray stop"
+      - find: "how shall.I be saved"
+        replace: "how shall I be saved"
+        note: "2026-12-04 joined-words sweep: archive.org euripidesway03euriuoft PDF p. 325 prints \"shall I\" with an ink speck between the words, not a stop"
+      - find: "with gyves,and hath"
+        replace: "with gyves, and hath"
+        note: "2026-12-04 joined-words sweep: archive.org euripidesway03euriuoft PDF p. 335 prints a thin space after the comma"
+      - find: "strife to gloriousend,"
+        replace: "strife to glorious end,"
+        note: "2026-12-04 joined-words sweep: archive.org euripidesway03euriuoft PDF p. 295 prints a thin space between the words"
     name: "A. S. Way (Loeb, 1912)"
     short: Way
     model: turn-text

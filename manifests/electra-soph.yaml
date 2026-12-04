@@ -35,6 +35,9 @@ english:
       - find: "nd fear not to to\nThat she wil"
         replace: "nd fear not\nThat she wil"
         note: "sweep 2026-09-24 n=73: /Users/johnboyer/Downloads/sophocleswitheng02soph.pdf pp.230-232"
+      - find: "For with the,dead there"
+        replace: "For with the dead there"
+        note: "2026-12-04 joined-words sweep: archive.org in.ernet.dli.2015.183451 PDF p. 219 prints \"the dead\" with an ink speck between the words, not a comma"
     name: "F. Storr (Loeb, 1913)"
     short: Storr
     model: turn-text

@@ -88,6 +88,12 @@ english:
       - find: "gleam —(Sir.)"
         replace: "gleam"
         note: "John 2026-09-25: Way's strophe markers hidden, all of them; way-markers n=1: archive.org euripidesway03euriuoft page 75 (bench/way/bacchae.txt:1089); OCR misread Str. as Sir., and prints no dash before the marker"
+      - find: "Nay,a bull beside"
+        replace: "Nay, a bull beside"
+        note: "2026-12-04 joined-words sweep: archive.org euripidesway03euriuoft PDF p. 67 prints \"Nay, a bull\""
+      - find: "avenging appear : born, and shear\nSlay the thteous, the seed of Echion the earthClean through"
+        replace: "avenging appear :\nSlay the unrighteous, the seed of Echion the earth-born, and shear\nClean through"
+        note: "2026-12-04 joined-words sweep: archive.org euripidesway03euriuoft PDF p. 101 prints \"Slay the unrighteous, the seed of Echion the earth-\" / \"Clean through\", with the turnover \"[born, and shear\" set a line above; the OCR lost \"unrigh-\" and stranded the turnover"
     name: "A. S. Way (Loeb, 1912)"
     short: Way
     model: turn-text

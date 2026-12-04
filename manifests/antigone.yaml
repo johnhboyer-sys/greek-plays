@@ -31,6 +31,10 @@ english:
       - { greek: "723", by: "683" }
   secondary:
     id: storr
+    text_fixes:
+      - find: "with my sister,claim to share"
+        replace: "with my sister claim to share"
+        note: "2026-12-04 joined-words sweep: archive.org sophocleswitheng01soph PDF p. 377 prints \"sister claim\" with an ink speck between the words, not a comma"
     name: "F. Storr (Loeb, 1912)"
     short: Storr
     model: turn-text
