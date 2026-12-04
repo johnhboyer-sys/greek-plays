@@ -69,6 +69,10 @@ english:
     footnotes: true
   third:
     id: kosmos
+    text_fixes:
+      - find: "my bed by force,and so"
+        replace: "my bed by force, and so"
+        note: "2026-12-04 joined-words sweep: sources/kosmos/hippolytus.html prints \"force,and\" with no space; Kosmos has no scan, so corrected as a typo (John, 2026-12-04)"
     name: "Coleridge, rev. Rein & Nagy (Kosmos Society)"
     short: Kosmos
     model: turn-text

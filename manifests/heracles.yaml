@@ -86,6 +86,9 @@ english:
       - find: "nd gnaws at me me."
         replace: "nd gnaws at me."
         note: "sweep 2026-09-24 n=79: sources/kosmos/heracles.html"
+      - find: "the Thessalian landwith their"
+        replace: "the Thessalian land with their"
+        note: "2026-12-04 joined-words sweep: sources/kosmos/heracles.html prints \"landwith\" with no space; Kosmos has no scan, so corrected as a typo (John, 2026-12-04)"
     name: "Potter, adapted by Ebbott, Dué & Kamil (CHS, Kosmos Society)"
     short: Kosmos
     model: turn-text

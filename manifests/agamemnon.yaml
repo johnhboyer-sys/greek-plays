@@ -95,6 +95,10 @@ english:
       - { greek: "810", english: "First, as is meet, a king's All-hail be said", run: 1 }
   third:
     id: kosmos
+    text_fixes:
+      - find: "the yoke of slavery.The commander"
+        replace: "the yoke of slavery. The commander"
+        note: "2026-12-04 joined-words sweep: sources/kosmos/agamemnon.html prints \"slavery.The\" with no space; Kosmos has no scan, so corrected as a typo (John, 2026-12-04)"
     name: "Smyth, rev. Crane, Bird & Nagy (Kosmos Society)"
     short: Kosmos
     model: turn-text

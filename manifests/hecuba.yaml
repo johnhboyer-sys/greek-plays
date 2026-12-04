@@ -34,6 +34,9 @@ english:
       - find: "ron-glowing }\nVeil of Ath"
         replace: "ron-glowing\nVeil of Ath"
         note: "sweep 2026-09-24 n=33: build/genie/euripidesway01euriuoft.txt:9097"
+      - find: "I found,to escape"
+        replace: "I found, to escape"
+        note: "2026-12-04 joined-words sweep: archive.org euripidesway01euriuoft PDF p. 291 sets \"found,to\" with almost no space, but a space after the comma is plainly meant (John, 2026-12-04: add a space where one is clearly missing)"
     name: "A. S. Way (Loeb, 1912)"
     short: Way
     model: turn-text

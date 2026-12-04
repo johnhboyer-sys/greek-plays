@@ -33,6 +33,9 @@ english:
       - find: "delight than sorrow."
         replace: "My joy is tearful; it has more delight than sorrow."
         note: "S11 row 692: sources/perseus/tlg0006.tlg014.perseus-eng2.xml, n=652/655"
+      - find: "Achaeans who saiIed with"
+        replace: "Achaeans who sailed with"
+        note: "2026-12-04 joined-words sweep: sources/perseus/tlg0006.tlg014.perseus-eng2.xml prints \"saiIed\" (capital I for l), an OCR slip; corrected as Kosmos's revision of the same line is"
     name: "E. P. Coleridge (London, 1891)"
     short: Coleridge
     model: perseus-play
@@ -92,6 +95,9 @@ english:
       - find: "e, in order to to set up the "
         replace: "e, in order to set up the "
         note: "sweep 2026-09-24 n=78: sources/kosmos/helen.html; identical wording to Perseus n.77"
+      - find: "Achaeans who saiIed with"
+        replace: "Achaeans who sailed with"
+        note: "2026-12-04 joined-words sweep: sources/kosmos/helen.html prints \"saiIed\" (capital I for l), as Perseus's Coleridge does; Kosmos has no scan, so corrected as a typo (John, 2026-12-04)"
     name: "Coleridge, rev. Helen Heroization team (Kosmos Society)"
     short: Kosmos
     model: turn-text
