@@ -159,6 +159,36 @@ def test_comment_first_child_of_line_keeps_that_line():
     assert slices[0].pieces == [("1", "one"), ("2", "after")]
 
 
+def test_note_between_words_keeps_the_space():
+    """Reader reports, 2026-11-08: Smyth's TEI puts a note where the page
+    has a space ("dark-eyed<note/>and", Persians 558; "island<note/>lying",
+    447; "boast:<note/><q>The", Agamemnon 575), so the English ran "dark-eyedand".  Text that opens a word gets
+    its space back after the marker; punctuation stays glued."""
+    speech = etree.fromstring(
+        '<sp><speaker>Chorus</speaker>'
+        '<l n="558">the ships, dark-eyed<note n="558" resp="Smyth">Eyes.</note>'
+        'and linen-winged,</l>\n'
+        '<l n="560">laid low<note n="560" resp="Smyth">Note.</note>, by Ionians.</l>\n'
+        '<l n="565">dropped<note resp="other">x</note>here</l>\n'
+        '<l n="575">boast:<note n="575" resp="Smyth">Or.</note><q>The army</q></l>'
+        '</sp>'
+    )
+    anomalies: list[dict] = []
+    footnotes: dict[str, str] = {}
+    slices = _iter_speech_slices(
+        speech,
+        split=False,
+        text_parser=_LineText(footnotes, anomalies),
+        anomalies=anomalies,
+        sp_index=1,
+        printed="Chorus",
+    )
+    assert [s.text() for s in slices] == [
+        "the ships, dark-eyed[^1.558] and linen-winged, "
+        "laid low[^2.560], by Ionians. dropped here boast:[^3.575] The army"
+    ]
+
+
 def test_comment_tail_survives_nested_in_child_element():
     """Same bug, one level deeper: the comment sits inside a child element
     of the <l>, not directly inside it."""

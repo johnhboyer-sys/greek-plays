@@ -130,6 +130,8 @@ _LINE_FIX_SEAT = "{http://greek-plays.local/line-fix}seat"
 _LINE_FIXED = "{http://greek-plays.local/line-fix}fixed"
 _LINE_CUTS = "{http://greek-plays.local/line-fix}cuts"
 _SKIP_TAGS = frozenset({"gap", "speaker"})
+# A note's tail that opens a new word: a letter, digit or opening quote.
+_GLUED_AFTER_NOTE = re.compile(r"[\w‘“(]")
 
 
 def _repeated_seat(value: str | None) -> tuple[str, int] | None:
@@ -729,6 +731,7 @@ def _iter_speech_slices(
     line_n_live = True
     seen_text = False
     in_fixed = False
+    after_note = False
 
     def flush() -> None:
         nonlocal current, line_n_live
@@ -742,9 +745,12 @@ def _iter_speech_slices(
         return n if (n is not None and line_n_live) else None
 
     def handle_text(raw: str | None, n: str | None) -> None:
-        nonlocal seen_text
+        nonlocal seen_text, after_note
         if not raw:
             return
+        if after_note and _GLUED_AFTER_NOTE.match(raw):
+            raw = " " + raw
+        after_note = False
         if raw.strip():
             seen_text = True
         if not split:
@@ -759,7 +765,7 @@ def _iter_speech_slices(
             current.add(slice_n(n), part, in_fixed)
 
     def walk(node, current_n: str | None = None) -> None:
-        nonlocal line_n_live, in_fixed
+        nonlocal line_n_live, in_fixed, after_note
         tag = local_name(node)
         if tag is None:
             # Comment and processing-instruction nodes have a non-string
@@ -842,6 +848,11 @@ def _iter_speech_slices(
             if marker:
                 # The marker belongs to the line it sits in, fixed or not.
                 current.add(slice_n(current_n), marker, in_fixed)
+            # Smyth's TEI often puts the note where the printed page has a
+            # space ("dark-eyed<note/>and", Persians 558; "boast:<note/><q>The",
+            # Agamemnon 575): the next text gives that space back if it
+            # opens a word, or the words run together on the page.
+            after_note = True
             if node.tail:
                 handle_text(node.tail, current_n)
             return
