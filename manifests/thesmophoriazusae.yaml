@@ -138,6 +138,8 @@ english:
     # and exit). Each line is restored as printed; note 94's tail goes back
     # to the note.
     line_fixes:
+      # 2026-12-05: ". 183" is the Loeb page number left in the OCR.
+      1022: ""
       1055: "MNESILOCHUS. Second? Drank again."
       1061: "FIRST WOMAN. Ah, that won't do. Here, Cleisthenes, approach. This is the MAN for certain."
       1062: "CLEISTHENES. Bring him up."

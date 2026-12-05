@@ -56,6 +56,9 @@ english:
       # NAME. text rule read as a speaker (P2g finding 7). Line number moved
       # from 904 with the Genie restorations (2026-09-17).
       951: ""
+      # 2026-12-05: "|" is the OCR of the "(Ant." label; archive.org
+      # sophocleswitheng01soph PDF p. 45 prints no text there.
+      252: ""
   third:
     id: kosmos
     name: "Jebb, rev. Sens & Nagy (Kosmos Society)"
