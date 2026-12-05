@@ -71,6 +71,15 @@ english:
       - find: "_ No marvel"
         replace: "No marvel"
         note: "sweep 2026-09-24 n=35: build/genie/euripidesway01euriuoft.txt:2520-2521"
+      - find: "both thee and\nme."
+        replace: "both thee and me."
+        note: "2026-12-05 Way cleanup: archive.org euripidesway01euriuoft PDF p. 101 prints the word as the overflow of the line above; the OCR set it on a line of its own"
+      - find: "didst not deliver\nit?"
+        replace: "didst not deliver it?"
+        note: "2026-12-05 Way cleanup: archive.org euripidesway01euriuoft PDF p. 109 prints the word as the overflow of the line above; the OCR set it on a line of its own"
+      - find: "hither hasten\non!"
+        replace: "hither hasten on!"
+        note: "2026-12-05 Way cleanup: archive.org euripidesway01euriuoft PDF p. 143 prints the word as the overflow of the line above; the OCR set it on a line of its own"
     name: "A. S. Way (Loeb, 1912)"
     short: Way
     model: turn-text

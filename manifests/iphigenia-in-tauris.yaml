@@ -69,6 +69,15 @@ english:
       - find: "A shout—* Ye seamen of this Hellene shi"
         replace: "A shout—“Ye seamen of this Hellene shi"
         note: "way-cleanup r3 2026-09-25 (1:1391): genie build/genie/euripideswitheng02euri.txt:17449 prints an opening quote before \"Ye seamen\""
+      - find: "Were rained that day, [crashing,\nWhen I sailed, from our towers that in ruin were\nIn the galleys, the prey [me\nOf the oars of the foe, of the spears that had caught"
+        replace: "Were rained that day,\nWhen I sailed, from our towers that in ruin were crashing,\nIn the galleys, the prey\nOf the oars of the foe, of the spears that had caught me"
+        note: "2026-12-05 Way cleanup: archive.org euripideswitheng02euri PDF p. 393: the turnover set at the right of the line above ends this line; the OCR left it on the line above (twice)"
+      - find: "pacing forth the fane [—that by blood-stain\nWith the adorning of the Goddess, with the lambs,"
+        replace: "pacing forth the fane\nWith the adorning of the Goddess, with the lambs,—that by blood-stain"
+        note: "2026-12-05 Way cleanup: archive.org euripideswitheng02euri PDF p. 409: the turnover set at the right of the line above ends this line; the OCR left it on the line above"
+      - find: "Gods who know [plainly show.\nAll, and, Goddess, unto thee, mine heart’s desire I"
+        replace: "Gods who know\nAll, and, Goddess, unto thee, mine heart’s desire I plainly show."
+        note: "2026-12-05 Way cleanup: archive.org euripideswitheng02euri PDF p. 409: the turnover set at the right of the line above ends this line; the OCR left it on the line above"
     name: "A. S. Way (Loeb, 1912)"
     short: Way
     model: turn-text

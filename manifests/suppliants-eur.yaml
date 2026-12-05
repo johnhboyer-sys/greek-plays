@@ -99,6 +99,15 @@ english:
       - find: "y tomb, thy pyre pyre,\nLonging wi"
         replace: "y tomb, thy pyre,\nLonging wi"
         note: "sweep 2026-09-24 n=120: build/genie/euripidesway03euriuoft.txt:19039"
+      - find: "ah, woe is me, woe !— [in dust lying low.\nOf the sons I have lost, under ramparts of Cadmus"
+        replace: "ah, woe is me, woe !—\nOf the sons I have lost, under ramparts of Cadmus in dust lying low."
+        note: "2026-12-05 Way cleanup: archive.org euripidesway03euriuoft PDF p. 535: the turnover set at the right of the line above ends this line; the OCR left it on the line above"
+      - find: "a princely son [joy in thee :\nTo thy lord, that marriage-treasure made his heart to"
+        replace: "a princely son\nTo thy lord, that marriage-treasure made his heart to joy in thee :"
+        note: "2026-12-05 Way cleanup: archive.org euripidesway03euriuoft PDF p. 517: the turnover set at the right of the line above ends this line; the OCR left it on the line above"
+      - find: "hear me :--- [parley :—\n‘Twas thou flung’st down this challenge unto"
+        replace: "hear me :---\n‘Twas thou flung’st down this challenge unto parley :—"
+        note: "2026-12-05 Way cleanup: archive.org euripidesway03euriuoft PDF p. 549: the turnover set at the right of the line above ends this line; the OCR left it on the line above"
     name: "A. S. Way (Loeb, 1912)"
     short: Way
     model: turn-text

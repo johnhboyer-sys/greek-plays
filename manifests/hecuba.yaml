@@ -37,6 +37,9 @@ english:
       - find: "I found,to escape"
         replace: "I found, to escape"
         note: "2026-12-04 joined-words sweep: archive.org euripidesway01euriuoft PDF p. 291 sets \"found,to\" with almost no space, but a space after the comma is plainly meant (John, 2026-12-04: add a space where one is clearly missing)"
+      - find: "and restore\nme,"
+        replace: "and restore me,"
+        note: "2026-12-05 Way cleanup: archive.org euripidesway01euriuoft PDF p. 353 prints the word as the overflow of the line above; the OCR set it on a line of its own"
     name: "A. S. Way (Loeb, 1912)"
     short: Way
     model: turn-text

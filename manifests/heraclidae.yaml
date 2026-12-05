@@ -65,6 +65,12 @@ english:
       - find: "strife to gloriousend,"
         replace: "strife to glorious end,"
         note: "2026-12-04 joined-words sweep: archive.org euripidesway03euriuoft PDF p. 295 prints a thin space between the words"
+      - find: "Lo, this do I cry — [ways\nNor the same house treads evermore in prosperity’s"
+        replace: "Lo, this do I cry —\nNor the same house treads evermore in prosperity’s ways"
+        note: "2026-12-05 Way cleanup: archive.org euripidesway03euriuoft PDF p. 313: the turnover set at the right of the line above ends this line; the OCR left it on the line above"
+      - find: "the world shall praise, [Athens defender ;\nWho hath out of her agony risen, her brethren’s, our"
+        replace: "the world shall praise,\nWho hath out of her agony risen, her brethren’s, our Athens’ defender ;"
+        note: "2026-12-05 Way cleanup: archive.org euripidesway03euriuoft PDF p. 315: the turnover set at the right of the line above ends this line; the OCR left it on the line above; the page prints \"Athens’\""
     name: "A. S. Way (Loeb, 1912)"
     short: Way
     model: turn-text

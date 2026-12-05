@@ -48,6 +48,12 @@ english:
       - find: "word ἢ δ᾿"
         replace: "word?"
         note: "sweep 2026-09-24 n=2,3,4: build/genie/euripidesway04euriuoft.txt:15078-15080"
+      - find: "Hound had stayed\nme,"
+        replace: "Hound had stayed me,"
+        note: "2026-12-05 Way cleanup: archive.org euripidesway04euriuoft PDF p. 447 prints the word as the overflow of the line above; the OCR set it on a line of its own"
+      - find: "beloved returning\nee,\n"
+        replace: "beloved returning\n"
+        note: "2026-12-05 Way cleanup: archive.org euripidesway04euriuoft PDF p. 503: the line is OCR noise from the page head or margin; the page prints no such text"
     name: "A. S. Way (Loeb, 1912)"
     short: Way
     model: turn-text

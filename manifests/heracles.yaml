@@ -76,6 +76,12 @@ english:
       - find: "Labours of Hercules *\n"
         replace: "Labours of Hercules\n"
         note: "way-cleanup r3 2026-09-25 (CHORUS heading): archive.org/genie build/genie/euripidesway03euriuoft.txt:4957 shows the asterisk is the scan's reading of a footnote reference mark after the heading, not a printed character in the heading itself (Grok r2 sample 25 confirmed)"
+      - find: "art thou dashing, [Enceladus flashing.\nAs the levin from Pallas’s hand to the heart of"
+        replace: "art thou dashing,\nAs the levin from Pallas’s hand to the heart of Enceladus flashing."
+        note: "2026-12-05 Way cleanup: archive.org euripidesway03euriuoft PDF p. 215: the turnover set at the right of the line above ends this line; the OCR left it on the line above"
+      - find: "I bow me in suppliance low f\nAt thy beard, at thy knee, at thine hand, till th\nAnd mine old eyes drop the tear. hear:\nou."
+        replace: "I bow me in suppliance low\nAt thy beard, at thy knee, at thine hand, till thou hear :\nAnd mine old eyes drop the tear."
+        note: "2026-12-05 Way cleanup: archive.org euripidesway03euriuoft PDF p. 241 prints \"till thou hear :\" with \"hear :\" as a turnover; the OCR split \"thou\" and added a stray \"f\""
     name: "A. S. Way (Loeb, 1912)"
     short: Way
     model: turn-text

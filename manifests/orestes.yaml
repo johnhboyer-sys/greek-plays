@@ -78,6 +78,9 @@ english:
       - find: "Aye shall she be [darid pair,\nWith drink-offerings honoured by men, with the TynScions of Zeus,"
         replace: "Aye shall she be\nWith drink-offerings honoured by men, with the Tyndarid pair,\nScions of Zeus,"
         note: "2026-12-04 joined-words sweep: archive.org euripideswitheng02euri PDF p. 297 prints \"with the Tyn-\" with the turnover \"[darid pair,\" set a line above, then \"Scions of Zeus\" on the next line"
+      - find: "they should fright\nme."
+        replace: "they should fright me."
+        note: "2026-12-05 Way cleanup: archive.org euripideswitheng02euri PDF p. 169 prints the word as the overflow of the line above; the OCR set it on a line of its own"
     name: "A. S. Way (Loeb, 1912)"
     short: Way
     model: turn-text

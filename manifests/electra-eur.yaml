@@ -42,6 +42,10 @@ english:
       - { greek: "966", by: "965" }
   secondary:
     id: way
+    text_fixes:
+      - find: "horrible past believing !\na"
+        replace: "horrible past believing !"
+        note: "2026-12-05 Way cleanup: archive.org euripideswitheng02euri PDF p. 127: the line is OCR noise from the page head or margin; the page prints no such text"
     name: "A. S. Way (Loeb, 1912)"
     short: Way
     model: turn-text

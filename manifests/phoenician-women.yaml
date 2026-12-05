@@ -116,6 +116,9 @@ english:
       - find: "Woe for me, fathey mine!"
         replace: "Woe for me, father mine!"
         note: "2026-12-04 joined-words sweep: archive.org euripidesway03euriuoft PDF p. 483 prints \"father mine\""
+      - find: "sepulchre going, [flowing ?\nWith the keen, stern eyes and the curls long-"
+        replace: "sepulchre going,\nWith the keen, stern eyes and the curls long-flowing ?"
+        note: "2026-12-05 Way cleanup: archive.org euripidesway03euriuoft PDF p. 369: the turnover set at the right of the line above ends this line; the OCR left it on the line above"
     name: "A. S. Way (Loeb, 1912)"
     short: Way
     model: turn-text

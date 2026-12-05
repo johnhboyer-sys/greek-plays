@@ -57,6 +57,9 @@ english:
       - find: "gory wound’ Would God"
         replace: "gory wound. Would God"
         note: "way-cleanup 2026-09-25 row 573 (S11 confirmed): apostrophe where the sentence break belongs"
+      - find: "soon as I bestirred\nme,"
+        replace: "soon as I bestirred me,"
+        note: "2026-12-05 Way cleanup: archive.org euripidesway01euriuoft PDF p. 247 prints the word as the overflow of the line above; the OCR set it on a line of its own"
     name: "A. S. Way (Loeb, 1912)"
     short: Way
     model: turn-text

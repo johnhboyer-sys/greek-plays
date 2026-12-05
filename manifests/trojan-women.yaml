@@ -58,6 +58,12 @@ english:
       - find: "chalices shine (Sir. 2)"
         replace: "chalices shine"
         note: "John 2026-09-25: Way's strophe markers hidden, all of them; way-markers n=4: archive.org euripidesway01euriuoft page 423 (bench/way/trojan-women.txt:1046); OCR misread Str. as Sir."
+      - find: "from thine halls follow"
+        replace: "from thine halls to follow"
+        note: "2026-12-05 Way cleanup: archive.org euripidesway01euriuoft PDF p. 453 prints \"to follow\""
+      - find: "pardon is my due.\nto\n"
+        replace: "pardon is my due.\n"
+        note: "2026-12-05 Way cleanup: archive.org euripidesway01euriuoft PDF p. 453: \"to\" belongs to \"to follow\" above; the OCR set it on a line of its own"
     name: "A. S. Way (Loeb, 1912)"
     short: Way
     model: turn-text
