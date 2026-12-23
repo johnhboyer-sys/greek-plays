@@ -128,7 +128,7 @@ const citeAs = work.citation?.copyAbbr && lastLine ? `${work.citation.copyAbbr} 
 
 // ── SEO ───────────────────────────────────────────────────────────────────
 // DRAFT copy: John approves.
-const pageTitle = `${work.title} — ${author.name} — ${SITE_NAME}`;
+const pageTitle = `${work.title} — ${author.name}, in Greek & English`;
 const metaDescription = work.blurb || argument;
 const canonical = Astro.site ? new URL(`${base}${workLanding(work.id)}/`, Astro.site).href : undefined;
 const ogImage = Astro.site ? new URL(`${base}/og-default.png`, Astro.site).href : undefined;
@@ -159,7 +159,7 @@ const breadcrumbLd = Astro.site
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <ThemeInit />
-  <title>{pageTitle}</title>
+  <title>{`${pageTitle} (Free)`}</title>
   <meta name="description" content={metaDescription} />
   {canonical && <link rel="canonical" href={canonical} />}
   <meta property="og:type" content="book" />

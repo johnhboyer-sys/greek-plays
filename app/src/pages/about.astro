@@ -1,0 +1,111 @@
+---
+import SkipLink from '../components/SkipLink.astro';
+// What the site is, in plain sentences a reader, a search engine, or an AI
+// assistant can quote. Sources and licences stay on /attribution/.
+import ThemeInit from '../components/ThemeInit.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFoot from '../components/SiteFoot.astro';
+import Pwa from '../components/Pwa.astro';
+import { SITE_NAME } from '../lib/site';
+import { jsonLdSafe } from '../lib/jsonld';
+import '@shared/styles/global.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const siteName = SITE_NAME;
+
+// DRAFT copy: John approves.
+const pageTitle = `About ${siteName} — Greek plays in Greek & English, Free`;
+const metaDescription =
+  `${siteName} is a free website for reading the 44 surviving Greek plays in Greek and English,` +
+  ' side by side: Aeschylus, Sophocles, Euripides, and Aristophanes, with parsing and LSJ on every Greek word.';
+const canonical = Astro.site
+  ? new URL(`${base}/about/`, Astro.site).href : undefined;
+const ogImage = Astro.site
+  ? new URL(`${base}/og-default.png`, Astro.site).href : undefined;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: pageTitle,
+  description: metaDescription,
+  ...(canonical ? { url: canonical } : {}),
+  isPartOf: { '@type': 'WebSite', name: siteName },
+};
+---
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <ThemeInit />
+  <title>{pageTitle}</title>
+  <meta name="description" content={metaDescription} />
+  {canonical && <link rel="canonical" href={canonical} />}
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={metaDescription} />
+  {canonical && <meta property="og:url" content={canonical} />}
+  <meta property="og:site_name" content={siteName} />
+  {ogImage && <meta property="og:image" content={ogImage} />}
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={pageTitle} />
+  <meta name="twitter:description" content={metaDescription} />
+  {ogImage && <meta name="twitter:image" content={ogImage} />}
+  <script type="application/ld+json" set:html={jsonLdSafe(jsonLd)} />
+  <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+  <link rel="icon" href={`${base}/favicon.png`} type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} sizes="180x180" />
+  <link rel="stylesheet" href={`${base}/fonts/fonts.css`} />
+  <style>
+    .ab-body { max-width: 600px; margin: 0 auto; padding: 3rem 1rem 5rem; font-family: var(--font-english); color: var(--text); }
+    .ab-body h1 { font-weight: 600; font-size: 2rem; line-height: 1.15; margin: 0 0 1rem; }
+    .ab-body h2 { font-weight: 600; font-size: 1.35rem; line-height: 1.25; margin: 2rem 0 0.7rem; }
+    .ab-body :is(p, li) { font-size: 1.05rem; line-height: 1.65; }
+    .ab-body p { margin: 0 0 1.1rem; }
+    .ab-body ul { margin: 0 0 1.1rem; padding-left: 1.3rem; }
+    .ab-body li { margin-bottom: 0.4rem; }
+    .ab-body a { color: var(--accent); }
+  </style>
+  <Pwa />
+</head>
+<body>
+  <SkipLink />
+  <div class="wrap"><SiteHeader /></div>
+
+  <main class="ab-body" id="main" tabindex="-1">
+    <h1>About {siteName}</h1>
+    <p>
+      {siteName} is a free website for reading the 44 surviving Greek plays in
+      Greek and English, side by side: Aeschylus, Sophocles, Euripides, and
+      Aristophanes. There are no ads and no accounts.
+    </p>
+
+    <h2>What you can do</h2>
+    <ul>
+      <li>Click a Greek word for its form, its meaning, and its entry in Liddell, Scott, and Jones.</li>
+      <li><a href={`${base}/search`}>Search</a> the plays in Greek or in English.</li>
+      <li>Find and cite any passage by line number.</li>
+      <li>Choose among Greek editions and English translations.</li>
+    </ul>
+
+    <h2>The texts</h2>
+    <p>
+      The Greek follows printed scholarly editions. The English translations come
+      from published editions, not from AI. Every edition and licence is listed
+      under <a href={`${base}/attribution`}>Texts and licences</a>.
+    </p>
+
+    <h2>Who made it</h2>
+    <p>
+      <a href="https://johnhboyer.com/">John H. Boyer</a>, who teaches philosophy
+      at Loyola University New Orleans, built the site in 2026 with help from AI.
+      The code is on <a href="https://github.com/johnhboyer-sys/greek-plays">GitHub</a>.
+      He also makes <a href="https://homer.johnhboyer.com/">The Homer Reader</a>,
+      <a href="https://plato.johnhboyer.com/">The Plato Reader</a>, and
+      <a href="https://aristotle.johnhboyer.com/">The Aristotle Reader</a>.
+    </p>
+  </main>
+  <div class="wrap"><SiteFoot /></div>
+</body>
+</html>
