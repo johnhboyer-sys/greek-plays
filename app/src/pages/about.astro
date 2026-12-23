@@ -17,8 +17,8 @@ const siteName = SITE_NAME;
 // DRAFT copy: John approves.
 const pageTitle = `About ${siteName} — Greek plays in Greek & English, Free`;
 const metaDescription =
-  `${siteName} is a free website for reading the 44 surviving Greek plays in Greek and English,` +
-  ' side by side: Aeschylus, Sophocles, Euripides, and Aristophanes, with parsing and LSJ on every Greek word.';
+  `${siteName} is a free website for reading Aeschylus, Sophocles, Euripides, and Aristophanes in Greek and English,` +
+  ' side by side: all 44 of their surviving plays, with click-to-parse Greek and the LSJ dictionary.';
 const canonical = Astro.site
   ? new URL(`${base}/about/`, Astro.site).href : undefined;
 const ogImage = Astro.site
@@ -76,9 +76,9 @@ const jsonLd = {
   <main class="ab-body" id="main" tabindex="-1">
     <h1>About {siteName}</h1>
     <p>
-      {siteName} is a free website for reading the 44 surviving Greek plays in
-      Greek and English, side by side: Aeschylus, Sophocles, Euripides, and
-      Aristophanes. There are no ads and no accounts.
+      {siteName} is a free website for reading Aeschylus, Sophocles, Euripides,
+      and Aristophanes in Greek and English, side by side. It has all 44 of their
+      surviving plays. There are no ads and no accounts.
     </p>
 
     <h2>What you can do</h2>
