@@ -111,5 +111,5 @@ test('fonts: no page, component, or style of the site names a Google font host',
   const named = files.filter((f) => /fonts\.(googleapis|gstatic)\.com/.test(readFileSync(f, 'utf8')));
   assert.deepEqual(named.map((f) => path.relative(ROOT, f)), []);
   const linking = files.filter((f) => readFileSync(f, 'utf8').includes('<link rel="stylesheet" href={`${base}/fonts/fonts.css`} />'));
-  assert.equal(linking.length, 15, linking.map((f) => path.relative(ROOT, f)).join(', '));
+  assert.equal(linking.length, 16, linking.map((f) => path.relative(ROOT, f)).join(', '));
 });
