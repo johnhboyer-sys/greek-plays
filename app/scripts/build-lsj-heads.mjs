@@ -63,7 +63,8 @@ if (!existsSync(shardDir)) {
   console.error('lsj-heads: ' + shardDir + ' is missing — run the pipeline (stage5) first.');
   process.exit(1);
 }
-for (const f of readdirSync(shardDir)) {
+// Sorted, so a rebuild on another machine writes the same bytes (release.yml).
+for (const f of readdirSync(shardDir).sort()) {
   if (!f.endsWith('.json')) continue;
   const shard = JSON.parse(readFileSync(join(shardDir, f), 'utf8'));
   for (const [key, entry] of Object.entries(shard)) {
