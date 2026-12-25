@@ -30,6 +30,13 @@ def test_only_the_named_reading_changes(tmp_path):
     assert [a["parse"] for a in found] == ["aor subj pass 1st sg (attic epic doric)", "masc gen sg"]
 
 
+def test_an_empty_list_drops_the_reading(tmp_path):
+    line = ("*dh/mhtr'\t{22292043 9 *dh/mhtra,*dhmh/thr\tDemeter\tfem nom/voc sg}"
+            "{22292043 9 *dh/mhtrai,*dhmh/thr\tDemeter\tfem nom/voc pl}")
+    found, _ = _scan(tmp_path, line)
+    assert [a["parse"] for a in found] == ["fem acc sg"]
+
+
 def test_an_uncorrected_word_is_untouched(tmp_path):
     found, _ = _scan(tmp_path, "*zeu/s\t{2 9 *zeu/s\tZeus\tmasc nom sg}")
     assert [a["parse"] for a in found] == ["masc nom sg"]
@@ -43,7 +50,7 @@ def test_a_correction_the_table_no_longer_needs_fails(tmp_path):
 def test_every_correction_is_a_label_search_knows():
     for key, readings in stage4_morphology.corrections().items():
         for old, new in readings.items():
-            assert new and old not in new, key
+            assert old not in new, key
             for parse in new:
                 # Search skips a label it does not know without a word.
                 assert stage6_search.parse_reading(parse).get("case"), (key, parse)

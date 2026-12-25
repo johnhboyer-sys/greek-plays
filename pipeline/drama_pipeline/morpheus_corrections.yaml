@@ -3,7 +3,7 @@
 #
 #   <table key>: { <the table's label>: [<the right readings>] }
 #
-# Only the named label changes; the lemma, the gloss, and any other reading of
+# An empty list drops the reading. Only the named label changes; the lemma, the gloss, and any other reading of
 # the form stay. If the table stops giving a label named here, stage4 fails:
 # delete the entry then. Two cases are two readings ("masc gen sg", "masc voc
 # sg"), for search knows no "gen/voc".
@@ -18,7 +18,8 @@
 
 # Smyth 262 b: Δημήτηρ, Δήμητρος, Δήμητρι, Δήμητρα, Δήμητερ.
 "*dh/mhtra": {"fem nom/voc sg": ["fem acc sg"]}
-"*dh/mhtr'": {"fem nom/voc sg": ["fem acc sg"]}
+# The table also reads Δήμητρ' as an elided plural Δήμητραι; there is none.
+"*dh/mhtr'": {"fem nom/voc sg": ["fem acc sg"], "fem nom/voc pl": []}
 
 # LSJ s.v. Τυφωεύς: gen. Τυφῶ A. Th. 517, Supp. 560, Ar. Nu. 336; acc. Τυφῶ
 # Ar. Eq. 511. LSJ s.v. τυφώς: gen. τυφῶ A. Ag. 656, dat. τυφῷ.
@@ -26,8 +27,8 @@
 "tufw=": {"masc dat sg": ["masc gen sg"]}
 
 # LSJ s.v. εἰκών: acc. εἰκώ A. Th. 559, E. Med. 1162; the nom. is "implied
-# (though not found)".
-"ei)kw/": {"fem nom sg (ionic)": ["fem acc sg (ionic)"]}
+# (though not found)". Attic poets and Plato (Ti. 37d) have it, so not "ionic".
+"ei)kw/": {"fem nom sg (ionic)": ["fem acc sg"]}
 
 # Nouns in -ώ: the accusative is the nominative's form, accent and all
 # (Smyth 279: πειθώ, ἠχώ, Λητώ, Καλυψώ). The table gives the nominative only.
