@@ -109,6 +109,7 @@ const cleanGloss = (s) =>
 const works = readdirSync(DATA, { withFileTypes: true })
   .filter((d) => d.isDirectory() && !['lsj', 'ls', 'lemmata', 'lemmata-lat'].includes(d.name))
   .map((d) => d.name)
+  .sort() // one order on every machine, for release.yml's byte check
   .filter((w) => existsSync(join(DATA, w, 'analyses.json')));
 
 // Titles + language + a stable display order from each work's manifest. A

@@ -224,7 +224,7 @@ run('node', [join(ROOT, 'scripts', 'emit-lyceum-manifest.mjs')]);
 // P6: the Drama wing's snapshot.v1 entry (build/dist/wing.drama.json), then
 // the same validator the Lyceum runs over it. Same failure contract.
 console.log('\nEmitting the Drama wing snapshot entry');
-run('node', [join(ROOT, 'scripts', 'emit-wing.mjs')]);
+run('node', [join(ROOT, 'scripts', 'emit-wing.mjs')], { env: { CORPUS_VERSION } });
 run(PY, [
   '-m', 'drama_pipeline.validate_contracts',
   '--schemas', join(ROOT, 'schemas'),
