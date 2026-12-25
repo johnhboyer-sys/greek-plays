@@ -83,5 +83,5 @@ and a GitHub release with the bundle and its `SHA256SUMS`.
 
 Until phase 3 there was no deploy script: sessions ran a full `build:public`
 and then `npx wrangler@4 deploy` from `app/` with `CLOUDFLARE_ACCOUNT_ID` set.
-`scripts/deploy-cloudflare.mjs` has not yet run a real deploy
+`scripts/deploy-cloudflare.mjs` ran its first real deploy on 2026-12-25
 (`DEPLOY-STATUS.md`).
