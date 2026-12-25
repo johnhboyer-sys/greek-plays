@@ -22,6 +22,15 @@ const OUT = join(ROOT, 'build', 'dist', 'wing.drama.json');
 export const FEATURED = ['agamemnon', 'oedipus-tyrannus', 'bacchae', 'frogs'];
 export const ORESTEIA = ['agamemnon', 'libation-bearers', 'eumenides'];
 
+// `generated` is the day in the build's data version (`<commit>-<YYYY-MM-DD>`,
+// scripts/build-public.mjs), so a rebuild of a past deploy makes this file
+// byte for byte, as release.yml checks. A run by hand has no version: the clock.
+export function generatedAt(corpusVersion, now = new Date()) {
+  const day = corpusVersion?.match(/-(\d{4}-\d{2}-\d{2})$/)?.[1];
+  const at = day ? new Date(`${day}T00:00:00Z`) : now;
+  return (Number.isNaN(at.getTime()) ? now : at).toISOString();
+}
+
 export function buildWing(authors, readManifest) {
   if (!Array.isArray(authors) || !authors.length) throw new Error('emit-wing: authors.yaml has no authors[]');
 
@@ -81,7 +90,7 @@ if (isMain) {
   const wing = buildWing(authors, (id) => readYaml(join(MANIFESTS, `${id}.yaml`)));
   const snapshot = {
     schema_version: 'snapshot.v1',
-    generated: new Date().toISOString(),
+    generated: generatedAt(process.env.CORPUS_VERSION),
     wings: [wing],
   };
   mkdirSync(join(ROOT, 'build', 'dist'), { recursive: true });
