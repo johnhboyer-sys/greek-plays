@@ -31,7 +31,10 @@ from __future__ import annotations
 import json
 import re
 from collections import Counter
+from functools import cache
 from pathlib import Path
+
+import yaml
 
 from .beta import lookup_variants as beta_lookup_variants, starts_capitalised
 from .config import BUILD_DIR, Manifest
@@ -50,6 +53,32 @@ _ANALYSES_FILENAMES = {"grc": "greek-analyses.txt"}
 # breathing marks.  Keep the capital marker in this strip too: Morpheus uses
 # it for capitalized forms, while token keys are lowercase.
 _BETA_DIACRITICS = re.compile(r"[/\\=()|*]")
+
+
+_CORRECTIONS_PATH = Path(__file__).with_name("morpheus_corrections.yaml")
+
+
+@cache
+def corrections() -> dict[str, dict[str, list[str]]]:
+    """Table key -> {the table's wrong label: the right readings}."""
+    return yaml.safe_load(_CORRECTIONS_PATH.read_text(encoding="utf-8"))
+
+
+def _correct(key: str, analyses: list[dict]) -> list[dict]:
+    fixes = corrections().get(key)
+    if not fixes:
+        return analyses
+    unused = set(fixes) - {a["parse"] for a in analyses}
+    if unused:
+        raise ValueError(
+            f"{_CORRECTIONS_PATH.name}: the table no longer labels {key} "
+            f"{sorted(unused)}; delete the entry"
+        )
+    return [
+        {**a, "parse": parse}
+        for a in analyses
+        for parse in fixes.get(a["parse"], [a["parse"]])
+    ]
 
 
 def _analyses_path(manifest: Manifest) -> Path:
@@ -144,7 +173,7 @@ def scan_analyses(
             folded_key = _fold_beta_key(key)
             if key not in needed and folded_key not in folded:
                 continue
-            parsed = parse_analysis_line(value)
+            parsed = _correct(key, parse_analysis_line(value))
             if key in needed:
                 found[key] = parsed
             if folded_key in folded:
