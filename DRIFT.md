@@ -1177,3 +1177,9 @@ Page 1 reads only the plays it draws. Ported hunk by hunk; `countRows` checked a
 - `shared/lib/edition-citation.ts` (`siteHref`), `shared/components/Reader.svelte` — a citation copied from a Greek edition puts the reader's path under the site's base (Grok's read of #18); at the root it is the address it was.
 - `app/src/pages/read/[author]/[work]/section-[n].astro` — the redirect keeps the base, as the other two redirects do (no play builds a section page today).
 - `scripts/site-params.mjs` (`inSitemap`), `app/astro.config.mjs` — the sitemap filter, moved out of the config, reads each path below the base.
+
+### Word card definitions and reading order (2026-12-30): aristotle-reader `claude/word-card-refine`
+
+- `pipeline/drama_pipeline/word_card.py`, `word_definitions.json`, `reading_order.json`, `pipeline/tests/test_word_card.py` — new: a definition per lemma and the
+  reading to put first per form, applied last in stage 7. The code is aristotle-reader's; the two tables are this reader's own.
+- `pipeline/drama_pipeline/stage7_emit.py` — `emit_analyses` passes the kept readings through `dress`.

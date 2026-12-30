@@ -33,6 +33,7 @@ from .config import BUILD_DIR, SOURCES_DIR, Manifest, private_translation_ids
 from .parse_filter import filter_parses
 from .refs import column_key
 from .stage3_tokenize import _SPINE_FILENAMES
+from .word_card import dress
 
 
 
@@ -1535,7 +1536,7 @@ def emit_analyses(out_dir: Path) -> dict:
             if g.get("capitalKey"):
                 parse["capitalKey"] = True
             parses.append(parse)
-        kept = resolve_parses(parses, short_defs)
+        kept = dress(token_key, resolve_parses(parses, short_defs))
         for parse in kept:
             parse.pop("capitalKey", None)
         dropped += len(parses) - len(kept)
