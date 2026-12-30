@@ -1,0 +1,38 @@
+# The word card's definitions and the order of its readings
+
+On the branch `claude/word-card-definitions`. **Not merged, not deployed.** The design of the card itself is a separate question, open in aristotle-reader (`HANDOFF-WORD-CARD.md`
+on `claude/word-card-refine`); nothing here depends on it.
+
+**Why.** On 30 December 2026 John saw ἰατρικός defined as "of" in the Aristotle reader: "Regardless of which style, a summary def like this as "of" is unacceptable." The glosses are
+Morpheus's, the first italic words of each LSJ entry, so they stop short, come out blank, or give LSJ's oldest sense. Readings came in alphabetical order, so a rare word could open the card.
+John: "Let's fix this and see if it's broken on the other readers too", then "Yep. Have subagents do through audit."
+
+**What.** `pipeline/drama_pipeline/word_card.py`, run last in stage 7 (`emit_analyses`), with two tables:
+
+- `word_definitions.json`: 4,365 headwords and the definition to show.
+- `reading_order.json`: 3,616 forms and the headword to put first. The first reading is also the one the lexicon counts.
+
+A gloss written for one form (crasis, a dialect form, a hand-made override) is kept.
+
+| Live data, 342,002 running words | Before | After |
+|---|---|---|
+| Card opens on a blank definition | 14,894 | 3 |
+| Card opens on another headword | | 33,892 |
+| Card opens on another definition | | 263,792 |
+
+**Who checked.** AI models wrote the tables; other AI readers then checked the order, the definitions, and the words that came first only after reordering, against LSJ and lines of the text.
+**John has not read them.**
+
+## To put it on the site
+
+A full build does it. Without the Morpheus table: `python -m drama_pipeline.word_card apply <dist>` changes built data, and `check <dist>` fails if any form is not as the tables say, or if it finds
+nothing to examine. The lemma pages and search indexes must then be rebuilt too.
+
+**Decide first:** 828 headwords lose every use and 238 gain one, so that many lexicon pages go or appear. What should the old addresses do?
+
+## Known gaps
+
+- Forms with no right reading among their choices (each needs an override): οἷ, ὤτων, ἀνθ' ὅτου, εἶς, ἀγάθ', ἀλλᾶς, ξυλλογῇ, and διαν|ταία.
+- Forms that are two words, split evenly: λάμπων (Lampon, or "shining"), φιλία (noun or adjective, 8 places).
+- Anything written by hand in `manifests/*-analyses-patch.json` still wins: those glosses are for one form in one place.
+- A form that is written with a capital anywhere keeps only its proper-name reading, even where it is the plain word. The definitions give the plain sense first; the real fix is in the parse filter.
