@@ -9,18 +9,20 @@ John: "Let's fix this and see if it's broken on the other readers too", then "Ye
 
 **What.** `pipeline/drama_pipeline/word_card.py`, run last in stage 7 (`emit_analyses`), with two tables:
 
-- `word_definitions.json`: 4,365 headwords and the definition to show.
-- `reading_order.json`: 3,616 forms and the headword to put first. The first reading is also the one the lexicon counts.
+- `word_definitions.json`: 4,377 headwords and the definition to show.
+- `reading_order.json`: 3,637 forms and the headword to put first. The first reading is also the one the lexicon counts.
+  A key that begins with a work ("Protagoras e(/cei") speaks for that work alone.
 
 A gloss written for one form (crasis, a dialect form, a hand-made override) is kept.
 
 | Live data, 342,002 running words | Before | After |
 |---|---|---|
 | Card opens on a blank definition | 14,894 | 3 |
-| Card opens on another headword | | 33,892 |
-| Card opens on another definition | | 263,792 |
+| Card opens on another headword | | 33,917 |
+| Card opens on another definition | | 263,800 |
 
 **Who checked.** AI models wrote the tables; other AI readers then checked the order, the definitions, and the words that came first only after reordering, against LSJ and lines of the text.
+After a Codex review of the Aristotle tables (1 January 2027) the words used three times or fewer were read once more, each in its own line.
 **John has not read them.**
 
 ## To put it on the site
@@ -28,7 +30,7 @@ A gloss written for one form (crasis, a dialect form, a hand-made override) is k
 A full build does it. Without the Morpheus table: `python -m drama_pipeline.word_card apply <dist>` changes built data, and `check <dist>` fails if any form is not as the tables say, or if it finds
 nothing to examine. The lemma pages and search indexes must then be rebuilt too.
 
-**Decide first:** 828 headwords lose every use and 238 gain one, so that many lexicon pages go or appear. What should the old addresses do?
+**Decide first:** 844 headwords lose every use and 243 gain one, so that many lexicon pages go or appear. What should the old addresses do?
 
 ## Known gaps
 
