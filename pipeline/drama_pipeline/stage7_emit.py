@@ -1536,7 +1536,7 @@ def emit_analyses(out_dir: Path) -> dict:
             if g.get("capitalKey"):
                 parse["capitalKey"] = True
             parses.append(parse)
-        kept = dress(token_key, resolve_parses(parses, short_defs))
+        kept = dress(token_key, resolve_parses(parses, short_defs), work=out_dir.name)
         for parse in kept:
             parse.pop("capitalKey", None)
         dropped += len(parses) - len(kept)
